@@ -77,6 +77,8 @@ src/
 
 ## Backend Integration
 
+**Backend Repository:** [Basketball Development Tracker — Backend](https://github.com/tjleis25/basketball-tracker-backend)
+
 The frontend communicates with a separate backend application
 built using Kotlin, Spring Boot, and PostgreSQL.
 
