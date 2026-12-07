@@ -18,34 +18,54 @@ training sessions, and interactive performance dashboards.
 - CSS
 - Fetch API
 - npm
+- Prettier
 
 ## Architecture
 
-The frontend communicates with a Kotlin and Spring Boot REST API
-through a dedicated API service layer.
+The frontend follows a component-based architecture with a
+dedicated custom hook for player management and an API service
+layer for communication with a Kotlin and Spring Boot REST API.
 
 ```text
-React User Interface
-         ↕
-React State Management
-         ↕
-API Service Layer
-         ↕
-Spring Boot REST API
-         ↕
-PostgreSQL
+                      App.tsx
+                         |
+          +--------------+--------------+
+          |                             |
+     UI Components                 usePlayers Hook
+          |                             |
+    CreatePlayerForm              API Service Layer
+    PlayerList                          ↕
+      └── PlayerCard              Spring Boot REST API
+                                        ↕
+                                    PostgreSQL
 ```
+
+### Component Responsibilities
+
+| Component / Module   | Responsibility                                                                  |
+| -------------------- | ------------------------------------------------------------------------------- |
+| App.tsx              | Component composition and prop distribution                                     |
+| CreatePlayerForm.tsx | Player creation form and submission UI                                          |
+| PlayerList.tsx       | Player collection rendering and dashboard feedback                              |
+| PlayerCard.tsx       | Individual player display, editing, and deletion UI                             |
+| usePlayers.ts        | Player state management, CRUD operations, lifecycle effects, and error handling |
+| playerServices.ts    | HTTP requests and backend communication                                         |
+| Player.ts            | Type-safe player data model                                                     |
 
 ### Architectural Highlights
 
+- Reusable React components
+- Strongly typed component interfaces
 - Type-safe data models
+- Custom hooks for stateful logic
+- Encapsulation of player management operations
 - Dedicated API service layer
-- React Hooks for state management
 - Controlled form inputs
 - Asynchronous API communication
 - Immutable state updates
-- Separation of API requests from UI logic
+- Separation of UI rendering, state management, and API communication
 - Loading and error state management
+- Consistent code formatting with Prettier
 
 ## Implemented Features
 
@@ -53,6 +73,7 @@ PostgreSQL
 - Create new players
 - Retrieve existing players
 - Edit player information
+- Cancel editing without saving changes
 - Delete players with confirmation
 - Persistent data through backend integration
 - Loading and error feedback
@@ -65,6 +86,12 @@ PostgreSQL
 ```text
 src/
 ├── assets/
+├── components/
+│   ├── CreatePlayerForm.tsx
+│   ├── PlayerCard.tsx
+│   └── PlayerList.tsx
+├── hooks/
+│   └── usePlayers.ts
 ├── services/
 │   └── playerServices.ts
 ├── types/
@@ -130,16 +157,21 @@ npm run build
 npm run preview
 ```
 
+The backend CORS configuration must allow the preview server's
+origin for API requests to succeed.
+
 ## Validation and Testing
 
-The initial implementation has been manually validated against
-the Spring Boot backend, including:
+The application has been manually validated against the Spring
+Boot backend, including:
 
 - Player creation, retrieval, editing, and deletion
 - Data persistence after page refresh
 - API error handling
 - Player deletion confirmation
-- Successful production build
+- Browser regression testing following component extraction
+- Browser regression testing following custom hook extraction
+- Successful TypeScript compilation and production builds
 
 Automated frontend testing is planned as part of ongoing
 development.
@@ -153,8 +185,9 @@ development.
 - [x] Implement loading and error states
 - [x] Extract dedicated API service layer
 - [x] Define TypeScript data models
-- [ ] Extract reusable React components
-- [ ] Introduce custom hooks
+- [x] Extract reusable React components
+- [x] Introduce custom hooks
+- [x] Introduce Prettier for code formatting
 - [ ] Configure environment-specific API URLs
 - [ ] Implement automated frontend tests
 - [ ] Implement shooting session tracking
@@ -169,6 +202,9 @@ development.
 ## Project Status
 
 Actively under development. The current implementation
-establishes the foundational frontend architecture and
-player management experience for a larger basketball
-performance tracking platform.
+establishes a modular frontend architecture with reusable
+components, encapsulated player management logic, and a
+dedicated API service layer.
+
+This foundation supports the continued development of a larger
+basketball performance tracking platform.
