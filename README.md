@@ -109,7 +109,16 @@ src/
 The frontend communicates with a separate backend application
 built using Kotlin, Spring Boot, and PostgreSQL.
 
-The current local API endpoint is:
+The frontend uses environment-specific API configuration
+through Vite environment variables.
+
+The default local API base URL is:
+
+```text
+http://localhost:8080/api
+```
+
+Player management requests are sent to:
 
 ```text
 http://localhost:8080/api/players
@@ -119,6 +128,8 @@ The backend must be running for player management functionality
 to operate.
 
 ## Getting Started
+
+- [x] Configure environment-specific API URLs
 
 ### Prerequisites
 
